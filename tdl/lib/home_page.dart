@@ -59,7 +59,7 @@ class _HomePageState extends State<HomePage> {
             GestureDetector(
               onTap: () {
                 t.done = !t.done;
-                refreshTasks();
+                updateTask(t);
               },
               child: Icon(
                 t.done ? Icons.check_circle : Icons.radio_button_unchecked,

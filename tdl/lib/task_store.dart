@@ -1,21 +1,26 @@
 import 'package:flutter/material.dart';
 
+import 'database_helper.dart';
 import 'task.dart';
 
-/// Penyimpanan task di memori (hilang saat aplikasi ditutup).
-final tasks = ValueNotifier<List<Task>>([
-  Task(
-    title: 'Belajar untuk ujian',
-    due: DateTime.now().copyWith(hour: 10, minute: 0),
-    priority: 'High',
-    description: 'Review materi sistem informasi.',
-  ),
-  Task(
-    title: 'Olahraga pagi',
-    due: DateTime.now().copyWith(hour: 6, minute: 0),
-    done: true,
-  ),
-  Task(title: 'Baca buku', due: DateTime.now().copyWith(hour: 19, minute: 0)),
-]);
+/// Daftar task yang ditampilkan di UI (diisi dari database).
+final tasks = ValueNotifier<List<Task>>([]);
 
-void refreshTasks() => tasks.value = [...tasks.value];
+Future<void> loadTasks() async {
+  tasks.value = await DatabaseHelper.instance.getAll();
+}
+
+Future<void> addTask(Task t) async {
+  await DatabaseHelper.instance.insert(t);
+  await loadTasks();
+}
+
+Future<void> updateTask(Task t) async {
+  await DatabaseHelper.instance.update(t);
+  await loadTasks();
+}
+
+Future<void> deleteTask(Task t) async {
+  if (t.id != null) await DatabaseHelper.instance.delete(t.id!);
+  await loadTasks();
+}

@@ -8,8 +8,9 @@ import 'login_page.dart';
 import 'settings_page.dart';
 import 'signup_page.dart';
 import 'splash_page.dart';
+import 'task_store.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -17,6 +18,7 @@ void main() {
       statusBarIconBrightness: Brightness.dark,
     ),
   );
+  await loadTasks(); // ambil data dari database sebelum aplikasi tampil
   runApp(const TodoApp());
 }
 

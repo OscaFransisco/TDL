@@ -33,9 +33,9 @@ class DetailPage extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            onPressed: () {
-              tasks.value = tasks.value.where((t) => t != task).toList();
-              Navigator.pop(context);
+            onPressed: () async {
+              await deleteTask(task);
+              if (context.mounted) Navigator.pop(context);
             },
           ),
         ]),
@@ -83,10 +83,12 @@ class DetailPage extends StatelessWidget {
             const SizedBox(height: 6),
             Text(task.description.isEmpty ? '-' : task.description),
             const Spacer(),
-            PrimaryButton('Mark as Done', () {
+            PrimaryButton('Mark as Done', () async {
               task.done = true;
-              refreshTasks();
-              Navigator.pushReplacementNamed(context, '/done');
+              await updateTask(task);
+              if (context.mounted) {
+                Navigator.pushReplacementNamed(context, '/done');
+              }
             }),
           ]),
         ),

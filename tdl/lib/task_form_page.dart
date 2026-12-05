@@ -84,7 +84,7 @@ class _TaskFormPageState extends State<TaskFormPage> {
         ),
       );
 
-  void _save() {
+    Future<void> _save() async {
     if (title.text.trim().isEmpty) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Title is required')));
@@ -98,20 +98,17 @@ class _TaskFormPageState extends State<TaskFormPage> {
       t.due = d;
       t.reminder = reminder;
       t.priority = priority;
-      refreshTasks();
+      await updateTask(t);
     } else {
-      tasks.value = [
-        ...tasks.value,
-        Task(
-          title: title.text.trim(),
-          description: desc.text.trim(),
-          due: d,
-          reminder: reminder,
-          priority: priority,
-        ),
-      ];
+      await addTask(Task(
+        title: title.text.trim(),
+        description: desc.text.trim(),
+        due: d,
+        reminder: reminder,
+        priority: priority,
+      ));
     }
-    Navigator.pop(context);
+    if (mounted) Navigator.pop(context);
   }
 
   OutlineInputBorder get _border => OutlineInputBorder(
